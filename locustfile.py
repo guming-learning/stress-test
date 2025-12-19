@@ -16,7 +16,6 @@ def on_test_start(environment, **kwargs):
 
 class AzureAIUser1(HttpUser):
     host = "https://migu-hosted-agent-stress-test-00.services.ai.azure.com/"
-    weight = 1
     
     @task
     def call_agent(self):
@@ -40,6 +39,7 @@ class AzureAIUser1(HttpUser):
             headers=headers
         )
         
+        """
         # Debug: Print all error responses
         if response.status_code >= 400:
             print(f"ERROR - Status: {response.status_code}")
@@ -53,3 +53,4 @@ class AzureAIUser1(HttpUser):
             print(f"Status: {response.status_code}")
             print(f"Response: {response.text}")
             print("-" * 80)
+        """
