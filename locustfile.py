@@ -3,6 +3,7 @@ from azure.identity import AzureCliCredential
 import random
 import time
 import threading
+import json
 
 # Shared token for all users
 _shared_token = None
@@ -70,7 +71,11 @@ class BaseAgentUser(HttpUser):
             # print(f"Request Headers: {response.request.headers}")
             print(f"Request Body: {response.request.body}")
             print(f"Response Headers: {response.headers}")
-            print(f"Response: {response.text}")
+            try:
+                response_json = response.json()
+                print(f"Response: {json.dumps(response_json, separators=(',', ':'))}")
+            except:
+                print(f"Response: {response.text}")
             print("-" * 80)
 
 
